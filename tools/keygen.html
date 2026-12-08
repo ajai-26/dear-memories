@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dear Memories key generator</title>
+<style>
+body{font:16px system-ui;background:#f4eddf;color:#40352b;max-width:680px;margin:8vh auto;padding:24px;line-height:1.6}
+main{background:#fffaf0;padding:32px;border:1px solid #dfd1bc}h1{font:48px Georgia;margin:0}button{background:#40352b;color:white;border:0;padding:14px 20px;cursor:pointer}p{color:#766657}.warning{color:#9a493b;font-weight:600}
+</style></head>
+<body><main>
+<p>DEAR MEMORIES · LOCAL KEY SETUP</p><h1>Your keys.</h1>
+<p>This page generates an RSA-OAEP 3072-bit key pair in this browser. It does not send the keys anywhere.</p>
+<p class="warning">Keep the private key secret. Anyone with it can read every encrypted submission.</p>
+<button id="generate">Generate my keys</button><p id="status"></p>
+<p>After generation, save both files. Put public-key.json in the project's static folder. Put private-key.json in a separate keys folder and make offline backups.</p>
+</main>
+<script>
+function b64(buf){const bytes=new Uint8Array(buf);let s="";for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(s)}
+function download(name,obj){const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+document.getElementById("generate").addEventListener("click",async()=>{
+ const btn=document.getElementById("generate"),status=document.getElementById("status");btn.disabled=true;status.textContent="Generating keys locally…";
+ try{
+  const pair=await crypto.subtle.generateKey({name:"RSA-OAEP",modulusLength:3072,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},true,["encrypt","decrypt"]);
+  const pub=await crypto.subtle.exportKey("spki",pair.publicKey),priv=await crypto.subtle.exportKey("pkcs8",pair.privateKey);
+  download("public-key.json",{algorithm:"RSA-OAEP-3072-SHA256",spki:b64(pub)});
+  download("private-key.json",{algorithm:"RSA-OAEP-3072-SHA256",pkcs8:b64(priv)});
+  status.textContent="Both key files downloaded. Keep the private key offline and make backups.";
+ }catch(e){status.textContent="Key generation failed: "+e.message}
+ finally{btn.disabled=false}
+});
+</script></body></html>

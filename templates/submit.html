@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eadb">
+  <title>Leave a memory · Dear Memories</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <nav class="site-nav inner-nav">
+      <a class="brand" href="/"><span class="brand-mark">DM</span><span>Dear Memories</span></a>
+      <span class="nav-note">A page reserved for you</span>
+    </nav>
+
+    <header class="page-heading">
+      <p class="eyebrow"><span class="tiny-star">✦</span> THE SLAM BOOK <span class="tiny-star">✦</span></p>
+      <h1>Dear <em>friend,</em></h1>
+      <p>Take a breath, think back and leave whatever feels right. You can skip any question.</p>
+      <div class="heading-flourish">— &nbsp; A little piece of you, for the years ahead &nbsp; —</div>
+    </header>
+
+    <form id="slam-form" class="paper-form">
+      <div class="paper-topline"><span>MY FRIENDSHIP ALBUM</span><span>PAGE No. 001</span></div>
+      <div class="progress-copy"><span id="progress-text">Your page is waiting to be filled</span><span id="progress-count">0 / 10</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Answers completed" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress-bar"><span id="progress-fill"></span></div>
+
+      <fieldset class="question-section">
+        <legend><span>01</span> The beginning</legend>
+        <div class="question-grid">
+          <label class="question" data-number="01">Your name or nickname <span class="optional">optional</span>
+            <input name="name" maxlength="80" placeholder="What should I call you?" autocomplete="nickname">
+          </label>
+          <label class="question" data-number="02">How do we know each other?
+            <input name="relationship" maxlength="120" placeholder="Classmates, friends, old neighbours...">
+          </label>
+          <label class="question question-wide" data-number="03">What's your first memory of me?
+            <textarea name="first_memory" maxlength="2500" rows="3" placeholder="Take me back to that moment..."></textarea>
+          </label>
+          <label class="question" data-number="04">Describe me in three words.
+            <input name="three_words" maxlength="160" placeholder="The first three that come to mind">
+          </label>
+          <label class="question" data-number="05">A song that reminds you of me?
+            <input name="song" maxlength="180" placeholder="Song · artist · or just a lyric-free hint">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="question-section">
+        <legend><span>02</span> The little things</legend>
+        <div class="question-grid">
+          <label class="question question-wide" data-number="06">A moment with me that still makes you laugh?
+            <textarea name="funny_moment" maxlength="2500" rows="3" placeholder="I hope you remember this one..."></textarea>
+          </label>
+          <label class="question" data-number="07">What's something you appreciate about me?
+            <textarea name="admire" maxlength="1800" rows="3"></textarea>
+          </label>
+          <label class="question" data-number="08">One piece of advice you'd give me?
+            <textarea name="advice" maxlength="1800" rows="3"></textarea>
+          </label>
+          <label class="question question-wide" data-number="09">Something you've wanted to tell me?
+            <textarea name="message" maxlength="4000" rows="4" placeholder="No pressure. Say what you feel..."></textarea>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="question-section last-section">
+        <legend><span>03</span> A note to the future</legend>
+        <div class="question-grid">
+          <label class="question question-wide" data-number="10">Where do you imagine us in ten years?
+            <textarea name="future" maxlength="2500" rows="3" placeholder="Hopefully, we'll still be laughing about... "></textarea>
+          </label>
+        </div>
+      </fieldset>
+
+      <section class="photo-upload-block">
+        <div class="upload-heading"><span class="photo-icon">▧</span><div><h2>Add a photograph</h2><p>A little snapshot for the memory box.</p></div><span class="optional">optional</span></div>
+        <input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+        <span class="help">Up to 2 photos · JPG, PNG or WebP · 4 MB each. A preview appears here before you submit.</span>
+        <div id="photo-preview" class="photo-preview" aria-live="polite"></div>
+      </section>
+
+      <label class="consent"><input type="checkbox" id="consent" required> I'm comfortable sharing this with the owner as part of a personal keepsake. I have permission to share any photo that includes other people.</label>
+      <button class="button submit-button" id="submit-button" type="submit">Seal my page <span>✦</span></button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p class="privacy-note">Your answers and selected photos are encrypted in this browser before submission. The private key stays with the owner. The hosting service may still see connection metadata such as your IP address, submission time and approximate request size. Share only what you're comfortable sharing.</p>
+      <p class="closing-note">Thank you for being part of the story. <span>♡</span></p>
+    </form>
+    <footer><span>DEAR MEMORIES</span><span>Keep the good things.</span></footer>
+  </main>
+  <script src="/static/js/crypto.js"></script>
+  <script src="/static/js/submit.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.vscode/
+database/*.db
+database/*.db-shm
+database/*.db-wal
+keys/private-key.json
+keys/*.pem
+.env
+.venv/
+__pycache__/
+*.pyc
+keys/
+database/   

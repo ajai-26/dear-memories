@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f3eadb"><title>Your archive · Dear Memories</title><link rel="stylesheet" href="/static/css/style.css"></head>
+<body>
+  <main class="page-shell archive-shell">
+    <header class="archive-top">
+      <div><a class="brand" href="/"><span class="brand-mark">DM</span><span>Dear Memories</span></a><p class="eyebrow archive-kicker">THE OWNER'S CORNER</p><h1>Your <em>archive.</em></h1><p class="archive-intro">Every page is a little time capsule. Unlock them here, on your device.</p></div>
+      <form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="text-button">Log out ↗</button></form>
+    </header>
+
+    <section class="key-panel">
+      <div class="key-panel-icon">⌑</div>
+      <div class="key-panel-copy"><p class="eyebrow">YOUR PRIVATE KEY</p><h2>Unlock your memories</h2><p>Choose your <code>private-key.json</code> file. It is read locally in this browser and is never uploaded.</p></div>
+      <div class="key-controls"><input type="file" id="private-key" accept="application/json,.json"><button class="button" id="load-archive">Unlock & load entries</button></div>
+      <p id="archive-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="archive-tools" aria-label="Archive tools">
+      <div><p class="eyebrow">YOUR COLLECTION</p><h2 id="collection-count">Waiting for your key</h2></div>
+      <div class="archive-actions"><label class="search-label"><span>⌕</span><input type="search" id="search-entries" placeholder="Find a memory..." disabled></label><button class="button export-button" id="export-archive" disabled>Download readable backup ↓</button></div>
+    </section>
+    <p class="export-warning">A readable backup contains private answers and embedded photos. Store it somewhere protected.</p>
+    <section id="entries" class="entries"></section>
+    <footer><span>DEAR MEMORIES</span><span>Keep the private key safe. Keep the memories close.</span></footer>
+  </main>
+  <script src="/static/js/crypto.js"></script>
+  <script src="/static/js/archive.js"></script>
+</body></html>
